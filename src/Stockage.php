@@ -1,6 +1,6 @@
 <?php
 // Lecture et ecriture des matchs dans un fichier JSON (data/matchs.json).
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/config.php'
 
 class Stockage
 {
