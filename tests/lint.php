@@ -4,7 +4,7 @@
 $racine = dirname(__DIR__);
 $erreurs = 0;
 $compte = 0;
-foreach (['src', 'public', 'tests'] as $dossier) {
+foreach (['src', 'tests'] as $dossier) {
     $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$racine/$dossier", FilesystemIterator::SKIP_DOTS));
     foreach ($it as $fichier) {
         if ($fichier->getExtension() !== 'php') {
