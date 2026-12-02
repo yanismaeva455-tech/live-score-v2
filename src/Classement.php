@@ -36,7 +36,7 @@ class Classement
     public static function erreurs_match(array $m): array
     {
         $erreurs = [];
-        foreach ('dom', 'ext'] as $cle) {
+        foreach (['dom', 'ext'] as $cle) {
             if (!isset($m[$cle]) || trim((string) $m[$cle]) === '') {
                 $erreurs[] = "equipe '$cle' manquante";
             }
