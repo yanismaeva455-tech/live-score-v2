@@ -35,7 +35,7 @@ class Classement
     // Verifie un match recu du formulaire ; retourne la liste des erreurs (vide si tout va bien).
     public static function erreurs_match(array $m): array
     {
-        $erreurs = []
+        $erreurs = [];
         foreach (['dom', 'ext'] as $cle) {
             if (!isset($m[$cle]) || trim((string) $m[$cle]) === '') {
                 $erreurs[] = "equipe '$cle' manquante";
