@@ -25,13 +25,13 @@ jobs:
       - name: Tests
         run: php tests/run.php
   build:
-  needs: tests
-  runs-on: ubuntu-latest
-  steps:
-    - uses: actions/checkout@v4
-    - uses: shivammathur/setup-php@v2
-      with:
-      php-version: "8.3"
-    - name: Build
-      run: |
-        echo "Build completed"
+     needs: tests
+     runs-on: ubuntu-latest
+     steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+         php-version: "8.3"
+      - name: Build
+        run: |
+         echo "Build completed"
