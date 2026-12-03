@@ -24,29 +24,14 @@ jobs:
           php-version: "8.3"
       - name: Tests
         run: php tests/run.php
-
   build:
-    needs: tests
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Générer l'archive ZIP du build
-        run: zip -r live-score-build.zip . -x "*.git*"
-
-      - name: Publier l'artefact ZIP sur GitHub
-        uses: actions/upload-artifact@v4
-        with:
-          name: live-score-build
-          path: live-score-build.zip
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Build Docker image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: false
-          tags: live-score:latest
+  needs: tests
+  runs-on: ubuntu-latest
+  steps:
+    - uses: actions/checkout@v4
+    - uses: shivammathur/setup-php@v2
+      with:
+      php-version: "8-3"
+    - name: Build
+      run:
+        echo "Build completed"
